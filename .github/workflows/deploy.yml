@@ -34,6 +34,11 @@ jobs:
         id: ecr-login
         uses: aws-actions/amazon-ecr-login@v2
 
+      # Stamp the commit SHA into the asset URLs (style.css?v=<sha>) so
+      # browsers fetch fresh CSS/JS on every deploy instead of a cached copy.
+      - name: Cache-bust static assets
+        run: sed -i "s/__BUILD__/${GITHUB_SHA::7}/g" index.html
+
       - name: Build and push Docker image
         env:
           REGISTRY: ${{ steps.ecr-login.outputs.registry }}

@@ -19,7 +19,6 @@
   --color-accent-hot:  #C084FC;   /* Bright violet for hovers */
   --color-text:        #F0ECF8;   /* Primary text — warm off-white with purple tint */
   --color-text-muted:  #A99CC4;   /* Secondary text — muted violet-grey (7:1+ contrast on bg and cards) */
-  --color-text-soft:   #C9C1DC;   /* Body text that should read easily, e.g. hero intro */
   --color-label:       #E879F9;   /* Section labels — fuchsia pop */
 
   /* Typography */
@@ -108,13 +107,6 @@ button:focus-visible {
    because it has its own background color. */
 .section + .section:not(.contact-section) {
   padding-top: 0;
-}
-
-/* Optional one-line intro under a section heading */
-.section-intro {
-  color: var(--color-text-muted);
-  font-size: 1rem;
-  margin-bottom: 32px;
 }
 
 /* Alternating section backgrounds for visual rhythm */
@@ -279,6 +271,7 @@ button:focus-visible {
   max-width: var(--container-width);
   margin: 0 auto;
   width: 100%;
+  padding: var(--container-padding); /* same inner padding as .container, so hero text lines up with every section below */
   position: relative;
   z-index: 2; /* Sits above the background grid */
 }
@@ -334,7 +327,7 @@ button:focus-visible {
 /* Intro: three short paragraphs */
 .hero-intro {
   font-size: 1.05rem;
-  color: var(--color-text-soft);
+  color: var(--color-text);
   max-width: 600px;
   margin-bottom: 40px;
   line-height: 1.75;
@@ -608,8 +601,8 @@ button:focus-visible {
 }
 
 .project-description {
-  font-size: 0.9rem;
-  color: var(--color-text-muted);
+  font-size: 1rem;
+  color: var(--color-text);
   line-height: 1.7;
   margin-bottom: 20px;
   flex-grow: 1; /* Push the tech tags and links to the bottom */
@@ -643,21 +636,47 @@ button:focus-visible {
 
 /* ── EXPERIENCE SECTION ─────────────────────
 ─────────────────────────────────────────── */
+.role-header {
+  margin-bottom: 32px;
+}
+
+.role-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.role-meta {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
 .experience-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
-  align-items: start;
 }
 
-/* Same card look as .project-card */
+/* Same card look as .project-card. Flex column so the tags sit at the
+   bottom and cards in the same row line up. */
 .experience-card {
+  display: flex;
+  flex-direction: column;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-left: 3px solid var(--color-accent-dim);
   border-radius: 10px;
   padding: 28px;
   transition: border-color var(--transition-med), transform var(--transition-med);
+}
+
+.experience-card .experience-points {
+  flex-grow: 1;
+}
+
+.experience-card .project-tech {
+  margin-bottom: 0;
 }
 
 .experience-card:hover {
@@ -698,10 +717,10 @@ button:focus-visible {
 .decisions li {
   position: relative;
   padding-left: 18px;
-  font-size: 0.9rem;
-  color: var(--color-text-muted);
-  line-height: 1.65;
-  margin-bottom: 8px;
+  font-size: 1rem;
+  color: var(--color-text);
+  line-height: 1.7;
+  margin-bottom: 10px;
 }
 
 /* Small violet square as the bullet (lists have list-style: none globally) */
@@ -830,13 +849,11 @@ button:focus-visible {
 /* ── CONTACT SECTION ────────────────────────
 ─────────────────────────────────────────── */
 .contact-intro {
-  font-size: 1.2rem;
-  font-weight: 500;
+  font-size: 1.05rem;
   color: var(--color-text);
-  max-width: 560px;
+  max-width: 600px;
   margin-bottom: 48px;
-  line-height: 1.8;
-  text-shadow: 0 0 40px rgba(168, 85, 247, 0.25);
+  line-height: 1.75;
 }
 
 /* Row of contact links */

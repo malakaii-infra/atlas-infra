@@ -6,7 +6,7 @@
   <title>Malachy Schwartz — DevOps / Cloud Engineer</title>
 
   <!-- Link to our stylesheet -->
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=__BUILD__" />
 
   <!-- Google Fonts: Plus Jakarta Sans for headings, Inter for body text -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -87,7 +87,7 @@
 
 
     <!-- ── EXPERIENCE SECTION ────────────────────
-         Two cards for the main work stories.
+         Role header + one card per resume bullet.
          Unclassified: no system names or org details.
     ─────────────────────────────────────────── -->
     <section class="section experience-section" id="experience">
@@ -95,45 +95,83 @@
 
         <div class="section-label">Work</div>
         <h2 class="section-heading reveal">Experience</h2>
-        <p class="section-intro reveal">DevOps engineer for production systems on Kubernetes, 2022–2026.</p>
+        <div class="role-header reveal">
+          <p class="role-title">DevOps Engineer · Israel Defense Forces</p>
+          <p class="role-meta">Aug 2022 – Feb 2026 · Mandatory service, DevOps engineering for air-gapped production systems on Kubernetes</p>
+        </div>
 
         <div class="experience-grid">
 
-          <!-- Experience 1: GitOps pipeline -->
+          <!-- 1. GitOps pipeline -->
           <article class="experience-card reveal">
             <h3 class="experience-title">GitOps CI/CD pipeline</h3>
-            <p class="experience-stat"><span class="stat-number">75%</span> faster deploys, from about 2 minutes to 30 seconds</p>
+            <p class="experience-stat"><span class="stat-number">75%</span> faster deploys · <span class="stat-number">67%</span> faster pipelines</p>
             <ul class="experience-points">
-              <li>Replaced one-service-at-a-time builds with a parallel build matrix, cutting pipeline runtime from 12 to 4 minutes.</li>
-              <li>Moved workloads from Docker Compose and OpenShift deployment configs to templated Helm charts with per-environment values, deployed through Argo CD.</li>
-              <li>Promoted images by digest instead of mutable tags, so each environment runs exactly the image that was built.</li>
-              <li>Onboarded the dev teams onto the pipeline, wrote the runbooks, and debugged deployments with them.</li>
+              <li>Rebuilt CI/CD for production microservices around GitOps. Deploys went from about 2 minutes to 30 seconds, pipeline runs from 12 minutes to 4.</li>
+              <li>Replaced service-specific configs with a templated GitLab CI setup, a parallel build matrix and automated test stages.</li>
+              <li>Moved workloads off Docker Compose and legacy OpenShift configs onto custom Helm charts with per-environment values, deployed by Argo CD.</li>
+              <li>Rewrote Dockerfiles as multi-stage builds, promoted images by digest, and automated cross-cluster migrations.</li>
             </ul>
             <div class="project-tech">
               <span class="tech-tag">GitLab CI</span>
-              <span class="tech-tag">Helm</span>
               <span class="tech-tag">Argo CD</span>
-              <span class="tech-tag">Docker</span>
+              <span class="tech-tag">Helm</span>
               <span class="tech-tag">Kubernetes</span>
+              <span class="tech-tag">OpenShift</span>
+              <span class="tech-tag">Docker</span>
             </div>
           </article>
 
-          <!-- Experience 2: DNS routing service -->
+          <!-- 2. DNS routing service -->
           <article class="experience-card reveal">
             <h3 class="experience-title">DNS routing service</h3>
             <p class="experience-stat">Ended origin overload on a national-scale application</p>
             <ul class="experience-points">
-              <li>Users were bypassing their assigned CDN sites and overloading the origin. I designed and built a service that routes each user to the origin or a CDN site based on user and hostname identity.</li>
-              <li>TypeScript backend with a MongoDB data layer, plus a self-service UI with role-based access so site admins manage routing rules for their own organization.</li>
-              <li>Splunk monitoring for service health and failover. Deployed to Kubernetes with Helm and Argo CD.</li>
+              <li>Users were bypassing their assigned CDN sites and overloading the origin. Designed and built a TypeScript DNS routing service that sends each user to the origin or their CDN site based on user and hostname identity.</li>
+              <li>Self-service web UI with role-based access, so site admins manage origin-access exceptions for their own organization. Backed by MongoDB, which I administered.</li>
+              <li>Deployed with Helm and Argo CD on Kubernetes across dozens of edge locations.</li>
+              <li>Built a separate PowerShell monitoring service for the Windows DNS servers, reporting DNS and application health to Splunk for failover. Installed with an Ansible playbook that discovered each server's configuration at install time, so one codebase covered differently configured servers.</li>
             </ul>
             <div class="project-tech">
               <span class="tech-tag">TypeScript</span>
               <span class="tech-tag">MongoDB</span>
-              <span class="tech-tag">Splunk</span>
               <span class="tech-tag">Helm</span>
               <span class="tech-tag">Argo CD</span>
               <span class="tech-tag">Kubernetes</span>
+              <span class="tech-tag">PowerShell</span>
+              <span class="tech-tag">Ansible</span>
+              <span class="tech-tag">Splunk</span>
+              <span class="tech-tag">Windows Server</span>
+            </div>
+          </article>
+
+          <!-- 3. Dev team support -->
+          <article class="experience-card reveal">
+            <h3 class="experience-title">Primary DevOps contact for dev teams</h3>
+            <p class="experience-stat">Teams shipping on their own</p>
+            <ul class="experience-points">
+              <li>Onboarded development teams onto the pipeline so they could deploy independently.</li>
+              <li>Wrote the documentation and runbooks, and debugged failed deployments with the teams.</li>
+              <li>Handled production support, which took priority over project work whenever issues came up.</li>
+              <li>Presented infrastructure changes to senior leadership.</li>
+            </ul>
+          </article>
+
+          <!-- 4. Automation -->
+          <article class="experience-card reveal">
+            <h3 class="experience-title">Infrastructure automation</h3>
+            <p class="experience-stat">Hours of weekly manual work automated</p>
+            <ul class="experience-points">
+              <li>Automated mass file retrieval and software installation on dozens of Linux and Windows servers across on-prem and private cloud production environments.</li>
+              <li>Written in Ansible, Python, Bash and PowerShell, replacing work teams used to do by hand every week.</li>
+            </ul>
+            <div class="project-tech">
+              <span class="tech-tag">Ansible</span>
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Bash</span>
+              <span class="tech-tag">PowerShell</span>
+              <span class="tech-tag">Linux</span>
+              <span class="tech-tag">Windows Server</span>
             </div>
           </article>
 
@@ -437,7 +475,7 @@
   <script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
 
   <!-- Link to our JavaScript file — placed at bottom so HTML loads first -->
-  <script src="script.js"></script>
+  <script src="script.js?v=__BUILD__"></script>
 
 </body>
 </html>
