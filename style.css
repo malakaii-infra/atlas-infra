@@ -812,6 +812,10 @@ button:focus-visible {
   text-anchor: middle;
 }
 
+.arch-note-left {
+  text-anchor: start;
+}
+
 .arch-edge {
   fill: none;
   stroke: var(--color-accent);

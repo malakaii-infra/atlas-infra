@@ -249,14 +249,14 @@
                   <text class="arch-label" x="790" y="172">ECR</text>
                   <text class="arch-sub" x="790" y="189">images · layers via S3</text>
 
-                  <!-- Deploy path -->
-                  <rect class="arch-node" x="10" y="255" width="110" height="50" rx="6"/>
-                  <text class="arch-label" x="65" y="278">GitHub</text>
-                  <text class="arch-sub" x="65" y="295">Actions</text>
+                  <!-- Deploy path: sits under ECS and ECR so both deploy steps read bottom to top -->
+                  <rect class="arch-node" x="360" y="255" width="120" height="50" rx="6"/>
+                  <text class="arch-label" x="420" y="278">GitHub</text>
+                  <text class="arch-sub" x="420" y="295">Actions</text>
 
-                  <rect class="arch-node" x="155" y="255" width="125" height="50" rx="6"/>
-                  <text class="arch-label" x="217" y="278">IAM role</text>
-                  <text class="arch-sub" x="217" y="295">OIDC → STS</text>
+                  <rect class="arch-node" x="530" y="255" width="160" height="50" rx="6"/>
+                  <text class="arch-label" x="610" y="278">IAM role</text>
+                  <text class="arch-sub" x="610" y="295">OIDC → STS</text>
 
                   <!-- Request arrows: visitor → Cloudflare → ALB → Fargate -->
                   <line class="arch-edge" x1="120" y1="169" x2="153" y2="169" marker-end="url(#arrow)"/>
@@ -268,12 +268,12 @@
                   <path class="arch-edge" d="M633,103 H680 V65 H708" marker-end="url(#arrow)"/>
                   <path class="arch-edge" d="M680,103 V175 H708" marker-end="url(#arrow)"/>
 
-                  <!-- Deploy arrows (dashed) -->
-                  <line class="arch-edge arch-edge-deploy" x1="120" y1="280" x2="153" y2="280" marker-end="url(#arrow)"/>
-                  <path class="arch-edge arch-edge-deploy" d="M280,280 H790 V202" marker-end="url(#arrow)"/>
-                  <path class="arch-edge arch-edge-deploy" d="M562,280 V200" marker-end="url(#arrow)"/>
-                  <text class="arch-note" x="700" y="272">1 · push image</text>
-                  <text class="arch-note" x="495" y="272">2 · update service</text>
+                  <!-- Deploy arrows (dashed): 1 push to ECR, 2 update the ECS service -->
+                  <line class="arch-edge arch-edge-deploy" x1="480" y1="280" x2="528" y2="280" marker-end="url(#arrow)"/>
+                  <path class="arch-edge arch-edge-deploy" d="M690,280 H790 V202" marker-end="url(#arrow)"/>
+                  <line class="arch-edge arch-edge-deploy" x1="562" y1="255" x2="562" y2="200" marker-end="url(#arrow)"/>
+                  <text class="arch-note arch-note-left" x="800" y="245">1 · push image</text>
+                  <text class="arch-note arch-note-left" x="570" y="248">2 · update service</text>
                 </svg>
               </div>
 
