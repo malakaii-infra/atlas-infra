@@ -18,7 +18,8 @@
   --color-accent-dim:  #2D1657;   /* Muted violet for fills */
   --color-accent-hot:  #C084FC;   /* Bright violet for hovers */
   --color-text:        #F0ECF8;   /* Primary text — warm off-white with purple tint */
-  --color-text-muted:  #8878A8;   /* Secondary text — muted violet-grey */
+  --color-text-muted:  #A99CC4;   /* Secondary text — muted violet-grey (7:1+ contrast on bg and cards) */
+  --color-text-soft:   #C9C1DC;   /* Body text that should read easily, e.g. hero intro */
   --color-label:       #E879F9;   /* Section labels — fuchsia pop */
 
   /* Typography */
@@ -26,7 +27,7 @@
   --font-body:    'Inter', sans-serif;
 
   /* Spacing */
-  --section-padding: 100px 0;
+  --section-padding: 96px 0;
   --container-width: 1100px;
   --container-padding: 0 24px;
 
@@ -99,6 +100,21 @@ button:focus-visible {
 ─────────────────────────────────────────── */
 .section {
   padding: var(--section-padding);
+}
+
+/* Back-to-back sections on the same background would stack their
+   bottom + top padding into one big gap. Drop the top padding so the gap
+   between them is a single --section-padding. Contact keeps its padding
+   because it has its own background color. */
+.section + .section:not(.contact-section) {
+  padding-top: 0;
+}
+
+/* Optional one-line intro under a section heading */
+.section-intro {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  margin-bottom: 32px;
 }
 
 /* Alternating section backgrounds for visual rhythm */
@@ -253,7 +269,9 @@ button:focus-visible {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: 120px 24px 16px;
+  /* 64px nav + ~100px breathing room on top; matching room below so the
+     vertically centered content isn't pulled up toward the nav */
+  padding: 164px 24px 96px;
   overflow: hidden;
 }
 
@@ -313,13 +331,17 @@ button:focus-visible {
   letter-spacing: 0.01em;
 }
 
-/* Intro paragraph */
+/* Intro: three short paragraphs */
 .hero-intro {
   font-size: 1.05rem;
-  color: var(--color-text-muted);
-  max-width: 520px;
+  color: var(--color-text-soft);
+  max-width: 600px;
   margin-bottom: 40px;
   line-height: 1.75;
+}
+
+.hero-intro p + p {
+  margin-top: 12px;
 }
 
 /* CTA button row */
@@ -381,7 +403,7 @@ button:focus-visible {
 .btn-primary:hover {
   background-color: var(--color-accent-hot);
   border-color: var(--color-accent-hot);
-  box-shadow: 0 8px 24px rgba(74, 158, 255, 0.25);
+  box-shadow: 0 8px 24px rgba(168, 85, 247, 0.25);
 }
 
 /* Outlined secondary button */
@@ -448,8 +470,11 @@ button:focus-visible {
 ─────────────────────────────────────────── */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  /* DevOps has about twice as many tags as AWS, so give it twice the width.
+     The rows then come out close in height instead of AWS stretching. */
+  grid-template-columns: 1fr 2fr;
   gap: 32px;
+  align-items: start; /* never stretch a card to its neighbour's height */
 }
 
 /* Individual skill group card */
@@ -613,6 +638,192 @@ button:focus-visible {
 .project-links {
   display: flex;
   gap: 10px;
+}
+
+
+/* ── EXPERIENCE SECTION ─────────────────────
+─────────────────────────────────────────── */
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Same card look as .project-card */
+.experience-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent-dim);
+  border-radius: 10px;
+  padding: 28px;
+  transition: border-color var(--transition-med), transform var(--transition-med);
+}
+
+.experience-card:hover {
+  border-color: var(--color-accent);
+  border-left-color: var(--color-accent);
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.2), 0 12px 32px rgba(168, 85, 247, 0.12);
+}
+
+.experience-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 6px;
+}
+
+/* The headline result for each card */
+.experience-stat {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-accent-hot);
+  margin-bottom: 16px;
+}
+
+.stat-number {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.experience-points,
+.decisions {
+  margin-bottom: 20px;
+}
+
+.experience-points li,
+.decisions li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  margin-bottom: 8px;
+}
+
+/* Small violet square as the bullet (lists have list-style: none globally) */
+.experience-points li::before,
+.decisions li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background-color: var(--color-accent);
+}
+
+.decisions li strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+
+/* ── ARCHITECTURE DIAGRAM ───────────────────
+   Inline SVG in the project card. Colors use the
+   same variables as the rest of the site.
+─────────────────────────────────────────── */
+.arch-wrap {
+  overflow-x: auto;           /* sideways scroll on narrow screens */
+  margin-bottom: 24px;
+  padding: 16px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.arch {
+  display: block;
+  width: 100%;
+  min-width: 640px;           /* below this the labels get too small to read */
+  height: auto;
+  font-family: var(--font-display);
+}
+
+.arch-node {
+  fill: var(--color-surface);
+  stroke: var(--color-border);
+  stroke-width: 1.5;
+}
+
+.arch-node-accent {
+  stroke: var(--color-accent);
+}
+
+.arch-vpc {
+  fill: none;
+  stroke: var(--color-accent-dim);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.arch-subnet {
+  fill: rgba(45, 22, 87, 0.18);
+  stroke: var(--color-border);
+}
+
+.arch-label {
+  fill: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.arch-sub {
+  fill: var(--color-text-muted);
+  font-size: 11.5px;
+  text-anchor: middle;
+}
+
+.arch-group {
+  fill: var(--color-label);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.arch-note {
+  fill: var(--color-text-muted);
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+.arch-edge {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+}
+
+.arch-edge-deploy {
+  stroke: var(--color-text-muted);
+  stroke-dasharray: 5 4;
+}
+
+.arch-arrowhead {
+  fill: var(--color-accent);
+}
+
+/* Only shown on narrow screens, where the diagram scrolls sideways */
+.arch-hint {
+  display: none;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin: -16px 0 24px;
+}
+
+.decisions-heading {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-label);
+  margin-bottom: 12px;
 }
 
 
@@ -813,6 +1024,22 @@ button:focus-visible {
   /* Skills in a single column */
   .skills-grid {
     grid-template-columns: 1fr;
+  }
+
+  /* Tell phone users the diagram scrolls */
+  .arch-hint {
+    display: block;
+  }
+
+  /* Experience cards stacked */
+  .experience-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Less top room on phones, where the nav is the same height
+     but the screen is much shorter */
+  .hero {
+    padding: 120px 24px 64px;
   }
 }
 

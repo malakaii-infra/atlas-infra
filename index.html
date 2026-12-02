@@ -27,6 +27,7 @@
 
       <!-- Desktop nav links -->
       <ul class="nav-links" id="nav-links">
+        <li><a href="#experience" class="nav-link">Experience</a></li>
         <li><a href="#projects" class="nav-link">Projects</a></li>
         <li><a href="#certifications" class="nav-link">Certifications</a></li>
         <li><a href="#skills" class="nav-link">Skills</a></li>
@@ -63,16 +64,13 @@
         <!-- Title -->
         <h2 class="hero-title">Helping development teams ship faster</h2>
 
-        <!-- Short intro paragraph -->
-        <p class="hero-intro">
-        I'm a DevOps engineer with 3.5 years of experience building and owning pipelines and containerization for air-gapped production systems. My most notable work is cutting deployment time 75% by redesigning CI/CD around GitOps, and eliminating origin overload from a national-scale application by engineering a DNS-based CDN routing service end-to-end, from the TypeScript backend and MongoDB data layer to Splunk monitoring and the self-service UI.
-        <br>
-        An equally important part of my experience is onboarding and supporting teams so devs could deploy on their own and IT admins could manage origin access independently.
-        <br>
-        My approach to engineering and solution design is understanding who relies on my work, what problem it's solving for them, and what happens if it breaks, then building around reliability, reproducibility, and automation. I've done that in operational environments and am looking forward to my next high-ownership role.
-        <br>
-        I’m also an AWS Certified Solutions Architect - Associate. This site runs on AWS, provisioned with Terraform and deployed through GitHub Actions.
-        </p>
+        <!-- Short intro: same three beats as "tell me about yourself"
+             (past work → since then → what I'm looking for) -->
+        <div class="hero-intro">
+          <p>For 3.5 years I was a DevOps engineer for production systems on Kubernetes. I built the GitOps pipeline that cut deploy time by 75%, and designed a DNS routing service that ended origin overload on a national-scale app.</p>
+          <p>Since then I've earned my AWS Solutions Architect certification and built this site's infrastructure on AWS with Terraform.</p>
+          <p>Now I'm looking for a DevOps, Platform, Cloud or SRE role where I own the path from commit to production.</p>
+        </div>
 
         <!-- Call-to-action buttons -->
         <div class="hero-buttons">
@@ -88,38 +86,182 @@
     </section>
 
 
+    <!-- ── EXPERIENCE SECTION ────────────────────
+         Two cards for the main work stories.
+         Unclassified: no system names or org details.
+    ─────────────────────────────────────────── -->
+    <section class="section experience-section" id="experience">
+      <div class="container">
+
+        <div class="section-label">Work</div>
+        <h2 class="section-heading reveal">Experience</h2>
+        <p class="section-intro reveal">DevOps engineer for production systems on Kubernetes, 2022–2026.</p>
+
+        <div class="experience-grid">
+
+          <!-- Experience 1: GitOps pipeline -->
+          <article class="experience-card reveal">
+            <h3 class="experience-title">GitOps CI/CD pipeline</h3>
+            <p class="experience-stat"><span class="stat-number">75%</span> faster deploys, from about 2 minutes to 30 seconds</p>
+            <ul class="experience-points">
+              <li>Replaced one-service-at-a-time builds with a parallel build matrix, cutting pipeline runtime from 12 to 4 minutes.</li>
+              <li>Moved workloads from Docker Compose and OpenShift deployment configs to templated Helm charts with per-environment values, deployed through Argo CD.</li>
+              <li>Promoted images by digest instead of mutable tags, so each environment runs exactly the image that was built.</li>
+              <li>Onboarded the dev teams onto the pipeline, wrote the runbooks, and debugged deployments with them.</li>
+            </ul>
+            <div class="project-tech">
+              <span class="tech-tag">GitLab CI</span>
+              <span class="tech-tag">Helm</span>
+              <span class="tech-tag">Argo CD</span>
+              <span class="tech-tag">Docker</span>
+              <span class="tech-tag">Kubernetes</span>
+            </div>
+          </article>
+
+          <!-- Experience 2: DNS routing service -->
+          <article class="experience-card reveal">
+            <h3 class="experience-title">DNS routing service</h3>
+            <p class="experience-stat">Ended origin overload on a national-scale application</p>
+            <ul class="experience-points">
+              <li>Users were bypassing their assigned CDN sites and overloading the origin. I designed and built a service that routes each user to the origin or a CDN site based on user and hostname identity.</li>
+              <li>TypeScript backend with a MongoDB data layer, plus a self-service UI with role-based access so site admins manage routing rules for their own organization.</li>
+              <li>Splunk monitoring for service health and failover. Deployed to Kubernetes with Helm and Argo CD.</li>
+            </ul>
+            <div class="project-tech">
+              <span class="tech-tag">TypeScript</span>
+              <span class="tech-tag">MongoDB</span>
+              <span class="tech-tag">Splunk</span>
+              <span class="tech-tag">Helm</span>
+              <span class="tech-tag">Argo CD</span>
+              <span class="tech-tag">Kubernetes</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
     <!-- ── PROJECTS SECTION ──────────────────────
-        Project cards with descriptions and links
+        Project card with architecture diagram and design decisions
     ─────────────────────────────────────────── -->
     <section class="section projects-section" id="projects">
       <div class="container">
 
-        <div class="section-label">Work</div>
+        <div class="section-label">Portfolio</div>
         <h2 class="section-heading reveal">Projects</h2>
 
         <div class="projects-grid">
-          <!-- Project 1 -->
+          <!-- Project 1: Atlas -->
           <article class="project-card reveal">
             <div class="project-card-inner">
               <h3 class="project-title">Cloud Infrastructure Portfolio</h3>
               <p class="project-description">
-                Built a production-style AWS environment in Terraform, running a Dockerized application on ECS Fargate behind an Application Load Balancer, with images in ECR and container logs in CloudWatch.
-                <br>
-                Designed a custom VPC with public and private subnets, scoped security groups, and least-privilege IAM roles for ECS task execution.
-                <br>
-                Deployed through GitHub Actions using OIDC and AWS STS, so the pipeline runs without long-lived AWS credentials.
+                The infrastructure behind this site, built in Terraform. A Dockerized static site runs on ECS Fargate in private subnets behind an Application Load Balancer, with least-privilege IAM roles for task execution. Every push to main builds a new image and deploys it through GitHub Actions.
               </p>
+
+              <!-- Architecture diagram (inline SVG, colors come from style.css).
+                   Wrapped so it can scroll sideways on narrow screens. -->
+              <div class="arch-wrap" tabindex="0">
+                <svg class="arch" viewBox="0 0 880 330" role="img" aria-labelledby="arch-title arch-desc">
+                  <title id="arch-title">Atlas architecture</title>
+                  <desc id="arch-desc">Visitors resolve the domain through Cloudflare DNS and reach an Application Load Balancer with an ACM certificate in the public subnets. The ALB forwards to an ECS Fargate task in the private subnets, which pulls images from ECR and sends logs to CloudWatch through VPC endpoints. GitHub Actions authenticates through OIDC and STS, pushes images to ECR and updates the ECS service.</desc>
+
+                  <defs>
+                    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                      <path d="M0,0 L10,5 L0,10 z" class="arch-arrowhead"/>
+                    </marker>
+                  </defs>
+
+                  <!-- Request path: visitor → Cloudflare → ALB -->
+                  <rect class="arch-node" x="10" y="144" width="110" height="50" rx="6"/>
+                  <text class="arch-label" x="65" y="174">Visitor</text>
+
+                  <rect class="arch-node" x="155" y="144" width="125" height="50" rx="6"/>
+                  <text class="arch-label" x="217" y="167">Cloudflare</text>
+                  <text class="arch-sub" x="217" y="184">DNS</text>
+
+                  <!-- VPC boundary -->
+                  <rect class="arch-vpc" x="315" y="15" width="345" height="215" rx="8"/>
+                  <text class="arch-group" x="330" y="36">VPC · 2 AZs</text>
+
+                  <!-- Public subnets: ALB -->
+                  <rect class="arch-subnet" x="330" y="50" width="135" height="160" rx="6"/>
+                  <text class="arch-group" x="342" y="70">Public subnets</text>
+                  <rect class="arch-node" x="342" y="140" width="111" height="58" rx="6"/>
+                  <text class="arch-label" x="397" y="164">ALB</text>
+                  <text class="arch-sub" x="397" y="182">HTTPS · ACM</text>
+
+                  <!-- Private subnets: endpoints on top, the Fargate task below -->
+                  <rect class="arch-subnet" x="480" y="50" width="165" height="160" rx="6"/>
+                  <text class="arch-group" x="492" y="70">Private subnets</text>
+                  <rect class="arch-node" x="492" y="80" width="141" height="46" rx="6"/>
+                  <text class="arch-label" x="562" y="100">VPC endpoints</text>
+                  <text class="arch-sub" x="562" y="116">no NAT gateway</text>
+                  <rect class="arch-node arch-node-accent" x="492" y="140" width="141" height="58" rx="6"/>
+                  <text class="arch-label" x="562" y="164">ECS Fargate</text>
+                  <text class="arch-sub" x="562" y="182">nginx container</text>
+
+                  <!-- AWS services outside the VPC -->
+                  <rect class="arch-node" x="710" y="40" width="160" height="50" rx="6"/>
+                  <text class="arch-label" x="790" y="62">CloudWatch</text>
+                  <text class="arch-sub" x="790" y="79">container logs</text>
+
+                  <rect class="arch-node" x="710" y="150" width="160" height="50" rx="6"/>
+                  <text class="arch-label" x="790" y="172">ECR</text>
+                  <text class="arch-sub" x="790" y="189">images · layers via S3</text>
+
+                  <!-- Deploy path -->
+                  <rect class="arch-node" x="10" y="255" width="110" height="50" rx="6"/>
+                  <text class="arch-label" x="65" y="278">GitHub</text>
+                  <text class="arch-sub" x="65" y="295">Actions</text>
+
+                  <rect class="arch-node" x="155" y="255" width="125" height="50" rx="6"/>
+                  <text class="arch-label" x="217" y="278">IAM role</text>
+                  <text class="arch-sub" x="217" y="295">OIDC → STS</text>
+
+                  <!-- Request arrows: visitor → Cloudflare → ALB → Fargate -->
+                  <line class="arch-edge" x1="120" y1="169" x2="153" y2="169" marker-end="url(#arrow)"/>
+                  <line class="arch-edge" x1="280" y1="169" x2="340" y2="169" marker-end="url(#arrow)"/>
+                  <line class="arch-edge" x1="453" y1="169" x2="490" y2="169" marker-end="url(#arrow)"/>
+
+                  <!-- Fargate → endpoints, then split to CloudWatch and ECR -->
+                  <line class="arch-edge" x1="562" y1="140" x2="562" y2="128" marker-end="url(#arrow)"/>
+                  <path class="arch-edge" d="M633,103 H680 V65 H708" marker-end="url(#arrow)"/>
+                  <path class="arch-edge" d="M680,103 V175 H708" marker-end="url(#arrow)"/>
+
+                  <!-- Deploy arrows (dashed) -->
+                  <line class="arch-edge arch-edge-deploy" x1="120" y1="280" x2="153" y2="280" marker-end="url(#arrow)"/>
+                  <path class="arch-edge arch-edge-deploy" d="M280,280 H790 V202" marker-end="url(#arrow)"/>
+                  <path class="arch-edge arch-edge-deploy" d="M562,280 V200" marker-end="url(#arrow)"/>
+                  <text class="arch-note" x="700" y="272">push image</text>
+                  <text class="arch-note" x="510" y="272">update service</text>
+                </svg>
+              </div>
+
+              <p class="arch-hint" aria-hidden="true">Swipe to see the full diagram →</p>
+
+              <!-- Design decisions -->
+              <h4 class="decisions-heading">Design decisions</h4>
+              <ul class="decisions">
+                <li><strong>OIDC instead of long-lived keys.</strong> GitHub Actions assumes an IAM role through STS, so no AWS access keys are stored anywhere.</li>
+                <li><strong>VPC endpoints instead of a NAT gateway.</strong> The tasks only need ECR, S3 and CloudWatch Logs, so interface endpoints in one AZ plus an S3 gateway endpoint cover it for less than a NAT gateway. The tradeoff is that new tasks can't pull images if that AZ goes down.</li>
+                <li><strong>Next, remote Terraform state.</strong> Moving state to an S3 backend with native locking (use_lockfile).</li>
+              </ul>
+
               <div class="project-tech">
                 <span class="tech-tag">Terraform</span>
                 <span class="tech-tag">VPC</span>
-                <span class="tech-tag">IAM</span>
+                <span class="tech-tag">VPC Endpoints</span>
                 <span class="tech-tag">ALB</span>
                 <span class="tech-tag">ACM</span>
+                <span class="tech-tag">ECS Fargate</span>
                 <span class="tech-tag">ECR</span>
-                <span class="tech-tag">ECS</span>
+                <span class="tech-tag">IAM</span>
                 <span class="tech-tag">STS</span>
                 <span class="tech-tag">CloudWatch</span>
                 <span class="tech-tag">GitHub Actions</span>
+                <span class="tech-tag">Cloudflare</span>
               </div>
               <div class="project-links">
                 <a href="https://github.com/malakaii-infra/atlas-infra" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View on GitHub →</a>
@@ -130,7 +272,6 @@
         </div>
       </div>
     </section>
-
 
     <!-- ── CERTIFICATIONS SECTION ────────────────
          Credly badge embed(s)
@@ -177,17 +318,15 @@
           <div class="skill-group">
             <h3 class="skill-group-title">Cloud (AWS)</h3>
             <div class="skill-tags">
-              <span class="skill-tag">EC2</span>
               <span class="skill-tag">VPC</span>
-              <span class="skill-tag">S3</span>
-              <span class="skill-tag">CloudFront</span>
+              <span class="skill-tag">VPC Endpoints</span>
+              <span class="skill-tag">ALB</span>
+              <span class="skill-tag">ECS Fargate</span>
+              <span class="skill-tag">ECR</span>
               <span class="skill-tag">IAM</span>
-              <span class="skill-tag">RDS</span>
-              <span class="skill-tag">Route 53</span>
-              <span class="skill-tag">ELB</span>
-              <span class="skill-tag">ECS</span>
-              <span class="skill-tag">ACM</span>
               <span class="skill-tag">STS</span>
+              <span class="skill-tag">ACM</span>
+              <span class="skill-tag">S3</span>
               <span class="skill-tag">CloudWatch</span>
             </div>
           </div>
@@ -235,8 +374,6 @@
           I’m interested in DevOps, Platform, Cloud, and SRE roles.
         <br>
           I’m work-authorized (U.S. citizen), based in the NYC metro area and open to relocation.
-        <br>
-          Please contact me through the information listed below.
         </p>
 
         <!-- Contact links as large buttons -->
